@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Esteira Dona Clô — Ferramenta de Gestão de Conteúdo e APIs</title>
+  <meta name="description" content="Página oficial da ferramenta privada Esteira Dona Clô (esteira-canais-dark), utilizada exclusivamente pelo criador do canal Dona Clô para publicação de Shorts e análise de métricas." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1216;
+      --surface: #171b22;
+      --border: #2a313c;
+      --text: #eef2f6;
+      --muted: #a3afbf;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --yt: #ff4e45;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(23, 27, 34, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .badge-yt {
+      background: rgba(255, 78, 69, 0.14);
+      color: #ff807a;
+      border: 1px solid rgba(255, 78, 69, 0.4);
+    }
+    nav a {
+      margin-left: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    nav a:hover, nav a.active { color: var(--text); }
+    main { padding: 48px 0 64px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 14px 0 12px;
+      font-size: clamp(1.8rem, 4vw, 2.45rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0 0 14px; color: var(--muted); }
+    p strong, li strong { color: var(--text); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: #1f2530;
+      color: var(--text);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #06140b;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    li { margin-bottom: 6px; }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .node {
+      background: #0f1216;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .arrow { color: var(--accent); font-weight: 700; }
+    .yt-notice {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #1c1718;
+      border: 1px solid rgba(255, 78, 69, 0.35);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+    .yt-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 28px;
+      border-radius: 7px;
+      background: #ff0000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .yt-icon svg { width: 14px; height: 14px; fill: #fff; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+    }
+    .footer-links a { margin-right: 16px; color: var(--muted); }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span>Esteira Dona Clô</span>
+        <span class="badge">Uso Privado · Single-Creator</span>
+      </div>
+      <nav aria-label="Navegação principal">
+        <a href="./" class="active">Início</a>
+        <a href="./privacidade.html">Política de Privacidade</a>
+        <a href="./termos.html">Termos de Serviço</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge badge-yt">YouTube API Services</span>
+      <h1>Ferramenta local de publicação e métricas do canal Dona Clô</h1>
+      <p>
+        A <strong>Esteira Dona Clô</strong> (projeto Google Cloud <code>esteira-canais-dark</code>) é uma
+        aplicação privada de uso único (single-creator), executada exclusivamente no computador local do
+        responsável <strong>Emmanuel Marcos da Silva Oliveira Júnior</strong>. Ela auxilia na revisão editorial,
+        no envio de vídeos curtos (Shorts/Reels) e na leitura de métricas básicas de desempenho do próprio canal
+        <a href="https://www.youtube.com/channel/UCZtepbxgm4mhMhQ9juhN0QA" target="_blank" rel="noopener noreferrer">Dona Clô no YouTube</a>.
+      </p>
+      <p>
+        Esta aplicação <strong>não</strong> é aberta ao público, <strong>não</strong> oferece cadastro para terceiros,
+        <strong>não</strong> comercializa dados e armazena tokens OAuth e métricas apenas em banco de dados local (SQLite).
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="./privacidade.html">Ler Política de Privacidade</a>
+        <a class="btn" href="./termos.html">Ler Termos de Serviço</a>
+        <a class="btn" href="https://www.youtube.com/channel/UCZtepbxgm4mhMhQ9juhN0QA" target="_blank" rel="noopener noreferrer">Visitar Canal Dona Clô</a>
+      </div>
+
+      <div class="yt-notice">
+        <a class="yt-icon" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="9,6 19,12 9,18"></polygon></svg>
+        </a>
+        <div>
+          <p style="margin-bottom: 4px; color: var(--text);"><strong>Aviso de uso dos Serviços de API do YouTube</strong></p>
+          <p style="margin-bottom: 0; font-size: 0.9rem;">
+            Esta aplicação utiliza os <strong>Serviços de API do YouTube</strong> (<em>YouTube API Services</em>).
+            Ao utilizar este aplicativo, o criador concorda com os
+            <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">Termos de Serviço do YouTube</a>
+            e com a
+            <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>YouTube Data &amp; Analytics API</h2>
+        <p>Envio de vídeos curtos (<code>videos.insert</code>), leitura de status e estatísticas (<code>videos.list</code>, <code>channels.list</code>) e relatórios de retenção do próprio canal (<code>reports.query</code>).</p>
+      </article>
+      <article class="card">
+        <h2>Meta Graph API (Facebook Reels)</h2>
+        <p>Publicação automatizada de vídeos curtos na Página oficial do canal no Facebook e leitura de métricas básicas de visualização via Meta Graph API.</p>
+      </article>
+      <article class="card">
+        <h2>TikTok Content Posting API (Inbox)</h2>
+        <p>Envio de vídeos aprovados diretamente para a caixa de rascunhos/Inbox da conta do criador via modo oficial <em>Upload to Inbox</em> (<code>video.upload</code>).</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Arquitetura 100% local e sem terceiros</h2>
+      <p>
+        Todo o processamento acontece na estação de trabalho local do criador. Não há servidor público coletando dados de usuários externos.
+      </p>
+      <div class="flow" aria-label="Fluxo da arquitetura">
+        <span class="node">Studio Web (localhost:5173)</span>
+        <span class="arrow">→</span>
+        <span class="node">Factory API (127.0.0.1:7070)</span>
+        <span class="arrow">→</span>
+        <span class="node">OAuth 2.0 oficial</span>
+        <span class="arrow">→</span>
+        <span class="node">YouTube / Meta / TikTok APIs</span>
+        <span class="arrow">→</span>
+        <span class="node">SQLite Local</span>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 20px;">
+      <h2>Contato do responsável</h2>
+      <p>
+        <strong>Nome:</strong> Emmanuel Marcos da Silva Oliveira Júnior<br />
+        <strong>E-mail:</strong> <a href="mailto:junhodokibe@gmail.com">junhodokibe@gmail.com</a><br />
+        <strong>Canal:</strong> <a href="https://www.youtube.com/channel/UCZtepbxgm4mhMhQ9juhN0QA" target="_blank" rel="noopener noreferrer">Dona Clô (YouTube)</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="./">Início</a>
+        <a href="./privacidade.html">Política de Privacidade</a>
+        <a href="./termos.html">Termos de Serviço</a>
+        <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">Termos do YouTube</a>
+        <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener noreferrer">Privacidade Google</a>
+      </div>
+      <div>Última atualização: 29/12/2026</div>
+    </div>
+  </footer>
+</body>
+</html>

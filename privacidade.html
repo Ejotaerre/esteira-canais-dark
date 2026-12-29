@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Política de Privacidade — Esteira Dona Clô</title>
+  <meta name="description" content="Política de Privacidade da aplicação privada Esteira Dona Clô (esteira-canais-dark), em conformidade com os Serviços de API do YouTube, Google, Meta e TikTok." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1216;
+      --surface: #171b22;
+      --border: #2a313c;
+      --text: #eef2f6;
+      --muted: #a3afbf;
+      --accent: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(23, 27, 34, 0.9);
+      position: sticky;
+      top: 0;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; color: var(--text); }
+    nav a { margin-left: 16px; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    nav a.active, nav a:hover { color: var(--text); }
+    main { padding: 40px 0 60px; }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.25; }
+    h2 { margin: 28px 0 10px; font-size: 1.2rem; color: var(--text); }
+    p, li { color: var(--muted); }
+    p strong, li strong { color: var(--text); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 24px; }
+    .box {
+      background: #0f1216;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links a { margin-right: 16px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./">Esteira Dona Clô</a>
+      <nav aria-label="Navegação principal">
+        <a href="./">Início</a>
+        <a href="./privacidade.html" class="active">Política de Privacidade</a>
+        <a href="./termos.html">Termos de Serviço</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <h1>Política de Privacidade</h1>
+      <p class="meta">Aplicação: <strong>Esteira Dona Clô</strong> (<code>esteira-canais-dark</code>) · Última atualização: 29 de dezembro de 2026</p>
+
+      <div class="box">
+        <p style="margin: 0; color: var(--text);">
+          <strong>Resumo direto:</strong> esta é uma ferramenta privada de uso exclusivo do criador do canal
+          <strong>Dona Clô</strong>. Ela roda localmente no computador do próprio criador, <strong>não</strong> coleta dados de terceiros,
+          <strong>não</strong> vende nem compartilha dados e utiliza os <strong>Serviços de API do YouTube</strong>
+          (<em>YouTube API Services</em>), a <strong>Meta Graph API</strong> e a <strong>TikTok Content Posting API (Upload to Inbox)</strong>
+          exclusivamente para publicação de vídeos e leitura de métricas do próprio canal.
+        </p>
+      </div>
+
+      <h2>1. Responsável pela aplicação</h2>
+      <p>
+        <strong>Nome:</strong> Emmanuel Marcos da Silva Oliveira Júnior<br />
+        <strong>E-mail de contato e privacidade:</strong> <a href="mailto:junhodokibe@gmail.com">junhodokibe@gmail.com</a><br />
+        <strong>Canal vinculado:</strong> <a href="https://www.youtube.com/channel/UCZtepbxgm4mhMhQ9juhN0QA" target="_blank" rel="noopener noreferrer">Dona Clô (YouTube)</a>
+      </p>
+
+      <h2>2. Serviços de API de terceiros utilizados</h2>
+      <p>Esta aplicação utiliza os <strong>Serviços de API do YouTube</strong> (<em>YouTube API Services</em>), além das APIs oficiais da Meta e do TikTok:</p>
+      <ul>
+        <li><strong>YouTube Data API v3</strong> e <strong>YouTube Analytics API</strong> — sujeitas à <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</li>
+        <li><strong>Meta Graph API</strong> — para publicação de Reels na Página do Facebook pertencente ao mesmo criador.</li>
+        <li><strong>TikTok Content Posting API (Upload to Inbox)</strong> — para envio de vídeos à caixa de rascunhos da conta do próprio criador (escopos <code>user.info.basic</code> e <code>video.upload</code>).</li>
+      </ul>
+
+      <h2>3. Quais dados são acessados</h2>
+      <p>Somente após autorização explícita via OAuth 2.0 pelo próprio criador, a aplicação acessa:</p>
+      <ul>
+        <li><strong>Identificação básica do canal/conta:</strong> ID e nome do canal do YouTube (<code>channels.list</code>) e nome/open_id básicos do TikTok.</li>
+        <li><strong>Publicação de vídeos:</strong> envio de arquivos de vídeo aprovados localmente e seus metadados (título, descrição, tags e privacidade) via <code>videos.insert</code> (YouTube), upload de Reels (Facebook) e rascunhos Inbox (TikTok).</li>
+        <li><strong>Métricas básicas do próprio canal:</strong> visualizações, curtidas, retenção média e inscritos ganhos (<code>videos.list</code> e YouTube Analytics <code>reports.query</code>).</li>
+      </ul>
+      <p>A aplicação <strong>não</strong> acessa e-mails privados, listas de contatos, comentários de terceiros nem informações de outros canais ou usuários.</p>
+
+      <h2>4. Como os dados são armazenados e protegidos</h2>
+      <ul>
+        <li><strong>Armazenamento 100% local:</strong> tokens OAuth e registros de métricas ficam armazenados apenas localmente na máquina do criador (arquivos <code>data/oauth-*.json</code> e banco <code>data/esteira.db</code> em SQLite), fora de controle de versão e sem envio a servidores externos.</li>
+        <li><strong>Sem compartilhamento ou venda:</strong> nenhum dado obtido via API é vendido, alugado, transferido ou compartilhado com terceiros.</li>
+        <li><strong>Uso restrito:</strong> os dados são usados unicamente para exibir o painel interno de acompanhamento (D+7) e automatizar a publicação dos vídeos do próprio criador.</li>
+      </ul>
+
+      <h2>5. Revogação de acesso e exclusão de dados</h2>
+      <p>
+        O criador pode revogar a qualquer momento o acesso concedido à aplicação diretamente na página de configurações de segurança do Google:
+      </p>
+      <p>
+        <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer">
+          https://security.google.com/settings/security/permissions
+        </a>
+      </p>
+      <p>
+        Os dados armazenados localmente podem ser apagados a qualquer momento removendo os arquivos locais da pasta <code>data/</code>.
+        Para dúvidas ou solicitações relacionadas à privacidade e exclusão de dados, envie um e-mail para
+        <a href="mailto:junhodokibe@gmail.com">junhodokibe@gmail.com</a>.
+      </p>
+
+      <h2>6. Uso de cookies e rastreadores</h2>
+      <p>
+        Esta página estática publicada no GitHub Pages não utiliza cookies de rastreamento, pixels de anúncio nem ferramentas de terceiros para profiling.
+      </p>
+
+      <hr />
+
+      <h2>English Summary (for API Compliance Reviewers)</h2>
+      <p>
+        <strong>Esteira Dona Clô</strong> (Google Cloud project <code>esteira-canais-dark</code>) is a private, local,
+        single-creator tool operated solely by <strong>Emmanuel Marcos da Silva Oliveira Júnior</strong> to upload Shorts
+        and read basic channel analytics for the creator's own YouTube channel
+        (<strong>Dona Clô</strong>, <code>UCZtepbxgm4mhMhQ9juhN0QA</code>).
+      </p>
+      <ul>
+        <li>This application uses <strong>YouTube API Services</strong>, Meta Graph API, and TikTok Content Posting API (Upload to Inbox).</li>
+        <li>Google's Privacy Policy applies to all YouTube API data: <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener noreferrer">https://www.google.com/policies/privacy</a>.</li>
+        <li>All OAuth tokens and metrics are stored exclusively locally (SQLite and local JSON files). No data is sold, shared, or transferred to third parties.</li>
+        <li>API access can be revoked at any time via Google Security Settings: <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer">https://security.google.com/settings/security/permissions</a>.</li>
+        <li>Contact for privacy inquiries or data deletion: <a href="mailto:junhodokibe@gmail.com">junhodokibe@gmail.com</a>.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap footer-links">
+      <a href="./">Início</a>
+      <a href="./privacidade.html">Política de Privacidade</a>
+      <a href="./termos.html">Termos de Serviço</a>
+      <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">Termos do YouTube</a>
+      <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener noreferrer">Privacidade Google</a>
+    </div>
+  </footer>
+</body>
+</html>
