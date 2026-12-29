@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "releasedAt": "2026-12-29",
+  "channel": "stable",
+  "minNode": "20.0.0",
+  "repoUrl": "https://github.com/Ejotaerre/esteira-canais-dark",
+  "changelog": [
+    "Estrutura multicanal (1 bot Telegram + 1 Studio Web + OAuth isolado por canal)",
+    "Motor de montagem P&B no-copyright para o canal Viking/Phonk",
+    "Sistema de verificação de atualizações independentes (Modelo 1)"
+  ]
+}
