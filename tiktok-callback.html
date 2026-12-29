@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conectando TikTok — Esteira Canais Dark</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1216;
+      --surface: #171b22;
+      --border: #2a313c;
+      --text: #eef2f6;
+      --muted: #a3afbf;
+      --accent: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+    }
+    h1 { margin: 0 0 12px; font-size: 1.45rem; }
+    p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; font-size: 0.96rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #06140b;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: #1f2530;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .note {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 id="title">Retorno OAuth do TikTok</h1>
+    <p id="message">
+      Esta página é apenas o retorno HTTPS local da aplicação privada
+      <strong>Esteira Canais Dark</strong>. Nenhum dado é armazenado ou enviado a terceiros.
+    </p>
+    <a id="action" class="btn btn-secondary" href="./">Voltar ao início</a>
+    <p class="note" id="note"></p>
+  </main>
+
+  <script>
+    (function () {
+      var search = window.location.search || "";
+      var params = new URLSearchParams(search);
+      var hasCode = params.has("code");
+      var hasError = params.has("error");
+
+      if (!hasCode && !hasError) {
+        return;
+      }
+
+      var target = "http://127.0.0.1:7070/auth/tiktok/callback" + search;
+      var titleEl = document.getElementById("title");
+      var messageEl = document.getElementById("message");
+      var actionEl = document.getElementById("action");
+      var noteEl = document.getElementById("note");
+
+      titleEl.textContent = hasError
+        ? "Retornando erro para a Fábrica Local"
+        : "Concluindo conexão com o TikTok...";
+      messageEl.textContent = hasError
+        ? "O TikTok retornou um aviso ou cancelamento. Redirecionando para a sua fábrica local em 127.0.0.1:7070."
+        : "Redirecionando o código OAuth diretamente para a sua Fábrica Local em 127.0.0.1:7070.";
+      actionEl.href = target;
+      actionEl.textContent = "Concluir conexão na Fábrica Local";
+      actionEl.className = "btn";
+      noteEl.innerHTML = "Se o redirecionamento automático não abrir, clique no botão acima com a Factory API ativa em <code>127.0.0.1:7070</code>.";
+
+      setTimeout(function () {
+        window.location.replace(target);
+      }, 300);
+    })();
+  </script>
+</body>
+</html>
