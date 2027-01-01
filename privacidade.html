@@ -90,7 +90,7 @@
   <main class="wrap">
     <article>
       <h1>Política de Privacidade</h1>
-      <p class="meta">Aplicação: <strong>Esteira Canais Dark</strong> (<code>esteira-canais-dark</code>) · Última atualização: 29 de dezembro de 2026</p>
+      <p class="meta">Aplicação: <strong>Esteira Canais Dark</strong> (<code>esteira-canais-dark</code>) · Última atualização: 1º de janeiro de 2027</p>
 
       <div class="box">
         <p style="margin: 0; color: var(--text);">
@@ -98,7 +98,7 @@
           <strong>múltiplos canais próprios</strong> (iniciando pelo canal piloto <strong>Dona Clô</strong>).
           Ela roda localmente no computador do próprio criador, <strong>não</strong> coleta dados de terceiros,
           <strong>não</strong> vende nem compartilha dados e utiliza os <strong>Serviços de API do YouTube</strong>
-          (<em>YouTube API Services</em>), a <strong>Meta Graph API</strong> e a <strong>TikTok Content Posting API (Upload to Inbox)</strong>
+          (<em>YouTube API Services</em>), a <strong>Meta Graph API</strong> e a <strong>TikTok Content Posting &amp; Display API (Upload to Inbox e Direct Post)</strong>
           exclusivamente para publicação de vídeos e leitura de métricas dos próprios canais.
         </p>
       </div>
@@ -115,14 +115,14 @@
       <ul>
         <li><strong>YouTube Data API v3</strong> e <strong>YouTube Analytics API</strong> — sujeitas à <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</li>
         <li><strong>Meta Graph API</strong> — para publicação de Reels nas Páginas do Facebook pertencentes ao mesmo criador.</li>
-        <li><strong>TikTok Content Posting API (Upload to Inbox)</strong> — para envio de vídeos à caixa de rascunhos das contas do próprio criador (escopos <code>user.info.basic</code> e <code>video.upload</code>).</li>
+        <li><strong>TikTok Content Posting &amp; Display API</strong> — para envio de vídeos à caixa de rascunhos (<em>Upload to Inbox</em>), publicação direta (<em>Direct Post</em>) mediante confirmação explícita do criador em tela própria (privacidade, interações, divulgação comercial e confirmação de uso de música) e leitura básica de métricas dos próprios vídeos (escopos <code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code> e <code>video.list</code>).</li>
       </ul>
 
       <h2>3. Quais dados são acessados</h2>
       <p>Somente após autorização explícita via OAuth 2.0 pelo próprio criador, a aplicação acessa:</p>
       <ul>
         <li><strong>Identificação básica de cada canal/conta própria:</strong> ID e nome do canal do YouTube (<code>channels.list</code>) e nome/open_id básicos do TikTok.</li>
-        <li><strong>Publicação de vídeos:</strong> envio de arquivos de vídeo aprovados localmente e seus metadados (título, descrição, tags e privacidade) via <code>videos.insert</code> (YouTube), upload de Reels (Facebook) e rascunhos Inbox (TikTok).</li>
+        <li><strong>Publicação de vídeos:</strong> envio de arquivos de vídeo aprovados localmente e seus metadados (título, descrição, tags e privacidade) via <code>videos.insert</code> (YouTube), upload de Reels (Facebook) e envio para rascunhos Inbox ou publicação direta configurada pelo criador (TikTok).</li>
         <li><strong>Métricas básicas dos próprios canais:</strong> visualizações, curtidas, retenção média e inscritos ganhos (<code>videos.list</code> e YouTube Analytics <code>reports.query</code>).</li>
       </ul>
       <p>A aplicação <strong>não</strong> acessa e-mails privados, listas de contatos, comentários de terceiros nem informações de canais ou contas de outros usuários.</p>
@@ -142,6 +142,10 @@
         <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer">
           https://security.google.com/settings/security/permissions
         </a>
+      </p>
+      <p>
+        No <strong>TikTok</strong>, o acesso pode ser revogado a qualquer momento pelo aplicativo do TikTok em:
+        <strong>Configurações e privacidade → Segurança e permissões → Permissões de aplicativos e serviços</strong>.
       </p>
       <p>
         Os dados armazenados localmente podem ser apagados a qualquer momento removendo os arquivos locais da pasta <code>data/</code>.
@@ -164,10 +168,10 @@
         channel <strong>Dona Clô</strong>, <code>UCZtepbxgm4mhMhQ9juhN0QA</code>).
       </p>
       <ul>
-        <li>This application uses <strong>YouTube API Services</strong>, Meta Graph API, and TikTok Content Posting API (Upload to Inbox).</li>
+        <li>This application uses <strong>YouTube API Services</strong>, Meta Graph API, and TikTok Content Posting &amp; Display API (Upload to Inbox, Direct Post with explicit creator consent/settings UI for privacy, interactions, commercial content disclosure, and music usage confirmation, plus basic video metrics via <code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>, and <code>video.list</code>).</li>
         <li>Google's Privacy Policy applies to all YouTube API data: <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener noreferrer">https://www.google.com/policies/privacy</a>.</li>
         <li>All OAuth tokens and metrics are stored exclusively locally (SQLite and local JSON files). No data is sold, shared, or transferred to third parties.</li>
-        <li>API access can be revoked at any time via Google Security Settings: <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer">https://security.google.com/settings/security/permissions</a>.</li>
+        <li>API access can be revoked at any time via Google Security Settings: <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer">https://security.google.com/settings/security/permissions</a>, and on TikTok via <strong>Settings and privacy → Security and permissions → Apps and services permissions</strong>.</li>
         <li>Contact for privacy inquiries or data deletion: <a href="mailto:junhodokibe@gmail.com">junhodokibe@gmail.com</a>.</li>
       </ul>
     </article>
