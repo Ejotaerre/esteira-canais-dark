@@ -104,11 +104,23 @@
       actionEl.href = target;
       actionEl.textContent = "Concluir conexão na Fábrica Local";
       actionEl.className = "btn";
-      noteEl.innerHTML = "Se o redirecionamento automático não abrir, clique no botão acima com a Factory API ativa em <code>127.0.0.1:7070</code>.";
+      actionEl.style.display = "none";
+      noteEl.innerHTML = "Aguarde alguns segundos — concluindo a troca do token com o TikTok...";
+
+      actionEl.addEventListener("click", function () {
+        actionEl.style.pointerEvents = "none";
+        actionEl.style.opacity = "0.6";
+        actionEl.textContent = "Concluindo...";
+      });
 
       setTimeout(function () {
         window.location.replace(target);
-      }, 300);
+      }, 150);
+
+      setTimeout(function () {
+        actionEl.style.display = "inline-flex";
+        noteEl.innerHTML = "Se o redirecionamento automático não abrir, clique no botão acima com a Factory API ativa em <code>127.0.0.1:7070</code>.";
+      }, 5000);
     })();
   </script>
 </body>
